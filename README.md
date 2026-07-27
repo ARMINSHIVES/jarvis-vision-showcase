@@ -26,11 +26,11 @@ I/O, multi-agent orchestration, career automation, and OS control — see
 
 ## Architecture
 
-![Architecture diagram: camera feed splits into YOLOv8n object detection + ByteTrack tracking on one side and face crop + ArcFace embedding matching on the other, both feeding a lockdown decision engine that either stands down or triggers siren, recording, Drive upload, and owner notification](docs/architecture.svg)
+![Architecture diagram: camera feed splits into YOLOv8n object detection + ByteTrack tracking on one side and face crop + ArcFace embedding matching on the other, both feeding a lockdown decision engine that either stands down or triggers siren, recording, Drive upload, and owner notification](architecture.svg)
 
 ## In action
 
-![Illustrative mockup of the lockdown alert UI: a bounding box around a generic silhouette labeled "unknown, 0.31 similarity" under a red LOCKDOWN banner](docs/lockdown-mockup.svg)
+![Illustrative mockup of the lockdown alert UI: a bounding box around a generic silhouette labeled "unknown, 0.31 similarity" under a red LOCKDOWN banner](lockdown-mockup.svg)
 
 *This is a stylized mockup, not a live capture — real lockdown events involve the
 faces of real housemates and family members, which stay private. It illustrates the
