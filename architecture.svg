@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 740" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="740" fill="#ffffff"/>
+
+  <!-- Camera -->
+  <rect x="350" y="20" width="200" height="50" rx="8" fill="#f6f8fa" stroke="#30363d" stroke-width="1.5"/>
+  <text x="450" y="50" text-anchor="middle" font-size="15" fill="#1f2328">Camera(s) — USB / RTSP</text>
+  <line x1="450" y1="70" x2="450" y2="98" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Frame capture -->
+  <rect x="275" y="100" width="350" height="50" rx="8" fill="#f6f8fa" stroke="#30363d" stroke-width="1.5"/>
+  <text x="450" y="130" text-anchor="middle" font-size="15" fill="#1f2328">Frame Capture (OpenCV, thread-safe device arbitration)</text>
+
+  <!-- split arrows -->
+  <line x1="360" y1="150" x2="225" y2="188" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="540" y1="150" x2="675" y2="188" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Left branch: object detection -->
+  <rect x="40" y="190" width="370" height="50" rx="8" fill="#f6f8fa" stroke="#30363d" stroke-width="1.5"/>
+  <text x="225" y="220" text-anchor="middle" font-size="14" fill="#1f2328">YOLOv8n (ONNX) Object Detection</text>
+  <line x1="225" y1="240" x2="225" y2="268" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="40" y="270" width="370" height="55" rx="8" fill="#f6f8fa" stroke="#30363d" stroke-width="1.5"/>
+  <text x="225" y="295" text-anchor="middle" font-size="14" fill="#1f2328">ByteTrack Tracking</text>
+  <text x="225" y="313" text-anchor="middle" font-size="12" fill="#57606a">+ threat-class / unattended-object check</text>
+
+  <!-- Right branch: face recognition -->
+  <rect x="490" y="190" width="370" height="50" rx="8" fill="#f6f8fa" stroke="#30363d" stroke-width="1.5"/>
+  <text x="675" y="220" text-anchor="middle" font-size="14" fill="#1f2328">Face Crop → ArcFace Embedding (buffalo_l)</text>
+  <line x1="675" y1="240" x2="675" y2="268" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="490" y="270" width="370" height="55" rx="8" fill="#f6f8fa" stroke="#30363d" stroke-width="1.5"/>
+  <text x="675" y="295" text-anchor="middle" font-size="14" fill="#1f2328">Match vs. Known-Person Store</text>
+  <text x="675" y="313" text-anchor="middle" font-size="12" fill="#57606a">owner / learned faces</text>
+
+  <!-- converge into decision engine -->
+  <line x1="225" y1="325" x2="400" y2="368" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="675" y1="325" x2="500" y2="368" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="250" y="370" width="400" height="60" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="450" y="406" text-anchor="middle" font-size="16" font-weight="bold" fill="#0969da">LOCKDOWN DECISION ENGINE</text>
+
+  <!-- fan out to three states -->
+  <line x1="330" y1="430" x2="165" y2="458" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="450" y1="430" x2="450" y2="458" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="570" y1="430" x2="735" y2="458" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="30" y="460" width="270" height="50" rx="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+  <text x="165" y="490" text-anchor="middle" font-size="13" fill="#1a7f37">Known Face → No Alarm</text>
+
+  <rect x="315" y="460" width="270" height="50" rx="8" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+  <text x="450" y="483" text-anchor="middle" font-size="13" fill="#cf222e">Unknown Face /</text>
+  <text x="450" y="500" text-anchor="middle" font-size="13" fill="#cf222e">Motion Without Owner</text>
+
+  <rect x="600" y="460" width="270" height="50" rx="8" fill="#eaeef2" stroke="#57606a" stroke-width="1.5"/>
+  <text x="735" y="490" text-anchor="middle" font-size="13" fill="#57606a">All Clear</text>
+
+  <!-- unknown branch fans further to responses -->
+  <line x1="380" y1="510" x2="240" y2="548" stroke="#cf222e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="450" y1="510" x2="450" y2="548" stroke="#cf222e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="520" y1="510" x2="660" y2="548" stroke="#cf222e" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="120" y="550" width="240" height="50" rx="8" fill="#f6f8fa" stroke="#30363d" stroke-width="1.5"/>
+  <text x="240" y="580" text-anchor="middle" font-size="13" fill="#1f2328">Siren Alarm</text>
+
+  <rect x="380" y="550" width="240" height="50" rx="8" fill="#f6f8fa" stroke="#30363d" stroke-width="1.5"/>
+  <text x="500" y="573" text-anchor="middle" font-size="13" fill="#1f2328">Record MP4</text>
+  <text x="500" y="590" text-anchor="middle" font-size="12" fill="#57606a">+ upload to Google Drive</text>
+
+  <rect x="640" y="550" width="240" height="50" rx="8" fill="#f6f8fa" stroke="#30363d" stroke-width="1.5"/>
+  <text x="760" y="573" text-anchor="middle" font-size="13" fill="#1f2328">Notify Owner</text>
+  <text x="760" y="590" text-anchor="middle" font-size="12" fill="#57606a">HUD / Discord</text>
+
+  <!-- converge to owner review -->
+  <line x1="240" y1="600" x2="400" y2="638" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="500" y1="600" x2="480" y2="638" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="760" y1="600" x2="560" y2="638" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="200" y="640" width="500" height="60" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="450" y="666" text-anchor="middle" font-size="13" fill="#9a6700">Owner Reviews &amp; Classifies Event</text>
+  <text x="450" y="684" text-anchor="middle" font-size="12" fill="#9a6700">false alarm → teach Jarvis the new face</text>
+</svg>

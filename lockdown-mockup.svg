@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Consolas, 'Courier New', monospace">
+  <!-- Illustrative mockup of the lockdown alert UI — not a live capture. -->
+  <defs>
+    <radialGradient id="roomGlow" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#2a2f3a"/>
+      <stop offset="100%" stop-color="#14171d"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="450" fill="url(#roomGlow)"/>
+
+  <!-- abstract generic silhouette (not a real photo / real person) -->
+  <ellipse cx="400" cy="230" rx="46" ry="52" fill="#4b5563"/>
+  <path d="M 320 400 Q 320 300 400 292 Q 480 300 480 400 Z" fill="#4b5563"/>
+
+  <!-- YOLO-style detection box -->
+  <rect x="322" y="170" width="156" height="228" fill="none" stroke="#f2c94c" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="322" y="162" font-size="14" fill="#f2c94c">person 0.94</text>
+
+  <!-- face-match box + label -->
+  <rect x="354" y="182" width="92" height="104" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="354" y="300" font-size="13" fill="#ef4444">unknown · 0.31 sim</text>
+
+  <!-- top alert banner -->
+  <rect x="0" y="0" width="800" height="46" fill="#000000" opacity="0.55"/>
+  <text x="20" y="30" font-size="18" font-weight="bold" fill="#ff6b6b">⚠ LOCKDOWN — Unrecognized Face Detected</text>
+
+  <!-- bottom status bar -->
+  <rect x="0" y="404" width="800" height="46" fill="#000000" opacity="0.55"/>
+  <text x="20" y="432" font-size="14" fill="#d0d5dd">CAM 1 · siren armed · recording → uploading to Drive</text>
+  <text x="780" y="432" font-size="12" fill="#9aa4b2" text-anchor="end">ILLUSTRATIVE MOCKUP — NOT A LIVE CAPTURE</text>
+</svg>
